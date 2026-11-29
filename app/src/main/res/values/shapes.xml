@@ -21,7 +21,7 @@
 
     <style name="ShapeAppearance.Miftah.Card" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">24dp</item>
+        <item name="cornerSize">20dp</item>
     </style>
 
     <style name="ShapeAppearance.Miftah.Pill" parent="">

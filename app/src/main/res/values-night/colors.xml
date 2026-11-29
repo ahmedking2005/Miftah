@@ -1,46 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Miftah design system — dark palette (true dark tones, not inverted light). -->
-    <color name="m3_primary">#79D8C0</color>
-    <color name="m3_on_primary">#00382D</color>
-    <color name="m3_primary_container">#005143</color>
-    <color name="m3_on_primary_container">#94F0D8</color>
-    <color name="m3_inverse_primary">#006A5D</color>
-    <color name="m3_secondary">#AFCCC2</color>
-    <color name="m3_on_secondary">#1E332C</color>
-    <color name="m3_secondary_container">#364B44</color>
-    <color name="m3_on_secondary_container">#C9E8DE</color>
-    <color name="m3_tertiary">#A2CBE7</color>
-    <color name="m3_on_tertiary">#0B3245</color>
-    <color name="m3_tertiary_container">#274B5E</color>
-    <color name="m3_on_tertiary_container">#C0E9FA</color>
-    <color name="m3_error">#FFB4AB</color>
-    <color name="m3_on_error">#690005</color>
-    <color name="m3_error_container">#93000A</color>
+    <!-- Miftah design system — dark palette, unified iOS tokens: pure-black
+         page (#000), #1C1C1E cards, #2C2C2E raised surfaces. -->
+    <color name="m3_primary">#0A84FF</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_primary_container">#0B3D6B</color>
+    <color name="m3_on_primary_container">#B9DBFF</color>
+    <color name="m3_inverse_primary">#409CFF</color>
+    <color name="m3_secondary">#5E5CE6</color>
+    <color name="m3_on_secondary">#FFFFFF</color>
+    <color name="m3_secondary_container">#2E2C66</color>
+    <color name="m3_on_secondary_container">#CFCFFA</color>
+    <color name="m3_tertiary">#98989F</color>
+    <color name="m3_on_tertiary">#000000</color>
+    <color name="m3_tertiary_container">#262628</color>
+    <color name="m3_on_tertiary_container">#E9E9EB</color>
+    <color name="m3_error">#FF453A</color>
+    <color name="m3_on_error">#FFFFFF</color>
+    <color name="m3_error_container">#4A1410</color>
     <color name="m3_on_error_container">#FFDAD6</color>
-    <color name="m3_surface">#0E1412</color>
-    <color name="m3_on_surface">#DEE5E0</color>
-    <color name="m3_surface_variant">#3E4944</color>
-    <color name="m3_on_surface_variant">#BCC9C2</color>
-    <color name="m3_surface_container_lowest">#080D0B</color>
-    <color name="m3_surface_container_low">#161D1A</color>
-    <color name="m3_surface_container">#1A201D</color>
-    <color name="m3_surface_container_high">#242B27</color>
-    <color name="m3_surface_container_highest">#2F3632</color>
-    <color name="m3_surface_dim">#0E1412</color>
-    <color name="m3_surface_bright">#343B37</color>
-    <color name="m3_inverse_surface">#DEE5E0</color>
-    <color name="m3_inverse_on_surface">#2B3230</color>
-    <color name="m3_outline">#87938C</color>
-    <color name="m3_outline_variant">#3E4944</color>
+    <color name="m3_surface">#000000</color>
+    <color name="m3_on_surface">#FFFFFF</color>
+    <color name="m3_surface_variant">#2C2C2E</color>
+    <color name="m3_on_surface_variant">#AEAEB2</color>
+    <color name="m3_surface_container_lowest">#000000</color>
+    <color name="m3_surface_container_low">#1C1C1E</color>
+    <color name="m3_surface_container">#1C1C1E</color>
+    <color name="m3_surface_container_high">#2C2C2E</color>
+    <color name="m3_surface_container_highest">#3A3A3C</color>
+    <color name="m3_surface_dim">#000000</color>
+    <color name="m3_surface_bright">#2C2C2E</color>
+    <color name="m3_inverse_surface">#F2F2F7</color>
+    <color name="m3_inverse_on_surface">#1C1C1E</color>
+    <color name="m3_outline">#48484A</color>
+    <color name="m3_outline_variant">#38383A</color>
     <color name="m3_scrim">#000000</color>
 
-    <!-- Hero gradient stops (dark) -->
-    <color name="hero_gradient_start">#00382D</color>
-    <color name="hero_gradient_center">#005143</color>
-    <color name="hero_gradient_end">#274B5E</color>
+    <!-- Hero gradient stops (dark): same vivid iOS blue into indigo -->
+    <color name="hero_gradient_start">#0A84FF</color>
+    <color name="hero_gradient_center">#3D7BFF</color>
+    <color name="hero_gradient_end">#5E5CE6</color>
 
-    <color name="brand">#79D8C0</color>
-    <color name="brand_secondary">#005143</color>
-    <color name="ic_launcher_background">#00382D</color>
+    <!-- iOS semantic status colors (dark variants) -->
+    <color name="ios_green">#30D158</color>
+    <color name="ios_red">#FF453A</color>
+    <color name="ios_gray">#98989F</color>
+
+    <color name="brand">#0A84FF</color>
+    <color name="brand_secondary">#5E5CE6</color>
+    <color name="ic_launcher_background">#0A84FF</color>
 </resources>

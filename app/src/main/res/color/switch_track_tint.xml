@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS switch: green track when on, neutral gray when off (theme-aware
+     via m3_surface_variant / ios_green in values + values-night). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/ios_green" android:state_checked="true" />
+    <item android:color="@color/m3_surface_variant" />
+</selector>

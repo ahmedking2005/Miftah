@@ -183,7 +183,7 @@
         android:indeterminate="true"
         android:visibility="gone" />
 
-    <!-- Composer: soft pill with circular send -->
+    <!-- Composer: iMessage-style capsule floating over the bar, hairline outline -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -192,7 +192,9 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-        app:cardCornerRadius="28dp">
+        app:cardCornerRadius="32dp"
+        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"

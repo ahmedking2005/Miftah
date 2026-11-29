@@ -52,6 +52,7 @@
         <item name="materialButtonOutlinedStyle">@style/Widget.Miftah.Button.Outlined</item>
         <item name="textInputStyle">@style/Widget.Miftah.TextInputLayout</item>
         <item name="bottomNavigationStyle">@style/Widget.Miftah.BottomNav</item>
+        <item name="switchStyle">@style/Widget.Miftah.Switch</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Miftah.Dialog</item>
     </style>
 </resources>

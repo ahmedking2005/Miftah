@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="?attr/colorSurfaceContainerHigh" />
+    <!-- iMessage received bubble: #E9E9EB light / #262628 dark via the tertiary-container token. -->
+    <solid android:color="?attr/colorTertiaryContainer" />
     <corners
-        android:topLeftRadius="20dp"
-        android:topRightRadius="20dp"
-        android:bottomLeftRadius="6dp"
-        android:bottomRightRadius="20dp" />
+        android:topLeftRadius="18dp"
+        android:topRightRadius="18dp"
+        android:bottomLeftRadius="4dp"
+        android:bottomRightRadius="18dp" />
 </shape>

@@ -48,6 +48,13 @@
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
 
+            <View
+                android:id="@+id/balance_status_dot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_status_dot" />
+
             <TextView
                 android:id="@+id/balance_provider_remaining"
                 android:layout_width="wrap_content"

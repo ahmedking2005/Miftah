@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ===== Cards: soft tonal surfaces, 24dp radius, no borders, no hard shadows ===== -->
+    <!-- ===== Cards: grouped iOS surfaces, 20dp radius, no borders, no hard shadows ===== -->
     <style name="Widget.Miftah.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
-        <item name="cardCornerRadius">24dp</item>
+        <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
@@ -87,15 +87,22 @@
         <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <!-- ===== Bottom navigation: tonal bar with pill active indicator ===== -->
+    <!-- ===== Switches: iOS style — green track when on, white thumb ===== -->
+    <style name="Widget.Miftah.Switch" parent="Widget.Material3.CompoundButton.Switch">
+        <item name="trackTint">@color/switch_track_tint</item>
+        <item name="thumbTint">@color/switch_thumb_tint</item>
+        <item name="trackDecorationTint">@color/switch_track_tint</item>
+    </style>
+
+    <!-- ===== Bottom navigation: frosted grouped bar, iOS-blue active item ===== -->
     <style name="MiftahNavIndicatorStyle">
-        <item name="android:color">?attr/colorSecondaryContainer</item>
+        <item name="android:color">?attr/colorPrimaryContainer</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Miftah.NavIndicator</item>
     </style>
 
     <style name="Widget.Miftah.BottomNav" parent="Widget.Material3.BottomNavigationView">
         <item name="itemActiveIndicatorStyle">@style/MiftahNavIndicatorStyle</item>
-        <item name="backgroundTint">?attr/colorSurfaceContainer</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerLow</item>
         <item name="elevation">0dp</item>
         <item name="itemIconTint">@color/nav_icon_tint</item>
         <item name="itemTextColor">@color/nav_icon_tint</item>

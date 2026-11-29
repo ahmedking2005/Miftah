@@ -507,8 +507,8 @@
                     android:layout_height="wrap_content"
                     android:text="@string/settings_check_updates"
                     app:backgroundTint="@android:color/white"
-                    app:iconTint="#006A5D"
-                    android:textColor="#006A5D" />
+                    app:iconTint="#0A84FF"
+                    android:textColor="#0A84FF" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/update_download_button"
@@ -519,8 +519,8 @@
                     android:text="@string/update_download"
                     android:visibility="gone"
                     app:backgroundTint="@android:color/white"
-                    app:iconTint="#006A5D"
-                    android:textColor="#006A5D" />
+                    app:iconTint="#0A84FF"
+                    android:textColor="#0A84FF" />
             </LinearLayout>
 
             <TextView

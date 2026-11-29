@@ -45,7 +45,7 @@
                 android:text="@string/keys_get_key"
                 app:backgroundTint="@android:color/white"
                 app:icon="@drawable/ic_nav_key"
-                app:iconTint="#006A5D" />
+                app:iconTint="#0A84FF" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView

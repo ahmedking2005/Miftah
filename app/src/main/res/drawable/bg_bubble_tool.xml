@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="?attr/colorTertiaryContainer" />
-    <corners android:radius="16dp" />
+    <!-- Tool call/result bubble: indigo-tinted surface, 18dp corners. -->
+    <solid android:color="?attr/colorSecondaryContainer" />
+    <corners android:radius="18dp" />
 </shape>
