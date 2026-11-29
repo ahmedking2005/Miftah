@@ -51,8 +51,24 @@ class AgentLoop(
             val msg = resp.message
             messages.add(msg)
             if (msg.toolCalls.isEmpty() || steps >= maxSteps) {
-                onEvent(AgentEvent("final", text = msg.content, providerId = resp.providerId, modelId = resp.modelId))
-                return msg
+                // Stopping at the step limit with tool calls still pending:
+                // the calls will never be answered, so the returned message
+                // must not carry them. Persisting an assistant message with
+                // unanswered tool_calls poisons the session — providers
+                // reject the next request (an assistant tool_calls message
+                // must be followed by tool results), on every later send.
+                val finalMsg = if (msg.toolCalls.isEmpty()) {
+                    msg
+                } else {
+                    msg.copy(
+                        content = msg.content.ifBlank {
+                            "(Stopped: the tool step limit was reached, so the last tool calls were not executed.)"
+                        },
+                        toolCalls = emptyList()
+                    )
+                }
+                onEvent(AgentEvent("final", text = finalMsg.content, providerId = resp.providerId, modelId = resp.modelId))
+                return finalMsg
             }
             steps++
             // Pass 1: announce every call; run read-only tools immediately and

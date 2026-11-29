@@ -126,7 +126,7 @@ class KeysFragment : Fragment() {
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = (10 * density).toInt() }
-                radius = 24 * density
+                radius = 20 * density
             }
             val inner = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.VERTICAL

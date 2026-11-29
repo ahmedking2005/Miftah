@@ -2,6 +2,8 @@ package com.ahmed.miftah.agent
 
 import com.ahmed.miftah.core.LogEntry
 import com.ahmed.miftah.core.ToolDef
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /** Executes one tool call. Returns result text fed back to the model. */
@@ -166,10 +168,19 @@ class ToolRegistry(
         }
     }
 
+    /**
+     * Executors do blocking work (OkHttp calls, Python script runs with a
+     * 30 s wait). The agent loop is driven from the UI (main dispatcher), so
+     * executing here without a dispatcher switch put network I/O on the main
+     * thread — every network tool failed with NetworkOnMainThreadException
+     * and script runs froze the UI. All execution therefore hops to IO.
+     */
     private suspend fun runExecutor(tool: RegisteredTool, args: JSONObject): String =
-        try {
-            tool.executor.execute(args)
-        } catch (e: Exception) {
-            "Error: ${e.message}"
+        withContext(Dispatchers.IO) {
+            try {
+                tool.executor.execute(args)
+            } catch (e: Exception) {
+                "Error: ${e.message}"
+            }
         }
 }

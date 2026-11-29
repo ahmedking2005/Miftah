@@ -45,6 +45,15 @@ class BalanceFragment : Fragment() {
                 else R.string.balance_keys_account,
                 input.keyCount
             )
+            // iOS status dot: green = quota left, red = exhausted, gray = unknown.
+            val dotColor = when {
+                q.remainingToday == null -> R.color.ios_gray
+                q.remainingToday!! <= 0.0 -> R.color.ios_red
+                else -> R.color.ios_green
+            }
+            holder.b.balanceStatusDot.background.setTint(
+                androidx.core.content.ContextCompat.getColor(holder.itemView.context, dotColor)
+            )
             holder.b.balanceProviderRemaining.text =
                 q.remainingToday?.let { fmt.format(it) } ?: getString(R.string.balance_unknown)
             holder.b.balanceProviderUsed.text = getString(

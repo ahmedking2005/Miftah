@@ -21,8 +21,8 @@ android {
         applicationId = "com.ahmed.miftah"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
 
         // Chaquopy ships a native interpreter per ABI; arm64-v8a only keeps
         // the APK lean (covers Ahmed's devices). Add "x86_64" here for

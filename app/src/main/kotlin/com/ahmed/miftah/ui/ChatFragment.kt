@@ -77,8 +77,9 @@ class MessageAdapter : RecyclerView.Adapter<MessageAdapter.Holder>() {
             ContextCompat.getColor(
                 ctx,
                 when {
-                    isUser -> R.color.m3_on_primary_container
-                    isTool -> R.color.m3_on_tertiary_container
+                    // iMessage style: white text on the solid iOS-blue user bubble.
+                    isUser -> R.color.m3_on_primary
+                    isTool -> R.color.m3_on_secondary_container
                     else -> R.color.m3_on_surface
                 }
             )
@@ -236,11 +237,36 @@ class ChatFragment : Fragment() {
         updateCompressVisibility()
     }
 
+    /**
+     * Heals sessions saved by older builds: an assistant message whose tool
+     * calls were never answered by tool results (e.g. a run stopped at the
+     * step limit) makes every later provider request fail, so on load its
+     * calls are dropped from the outgoing history. Display is unaffected.
+     */
+    private fun sanitizeLoaded(messages: List<ChatMessage>): List<ChatMessage> {
+        val out = ArrayList<ChatMessage>(messages.size)
+        for ((i, m) in messages.withIndex()) {
+            if (m.role == "assistant" && m.toolCalls.isNotEmpty()) {
+                val answered = HashSet<String>()
+                var j = i + 1
+                while (j < messages.size && messages[j].role == "tool") {
+                    messages[j].toolCallId?.let { answered.add(it) }
+                    j++
+                }
+                val complete = m.toolCalls.all { it.id in answered }
+                out.add(if (complete) m else m.copy(toolCalls = emptyList()))
+            } else {
+                out.add(m)
+            }
+        }
+        return out
+    }
+
     private fun loadSession(session: ChatSession) {
         resetConversation(deleteStored = false)
         currentSessionId = session.id
         sessionCreatedMs = session.createdMs
-        history.addAll(session.messages)
+        history.addAll(sanitizeLoaded(session.messages))
         for (m in session.messages) {
             when (m.role) {
                 "user" -> pushDisplay("You", m.content)

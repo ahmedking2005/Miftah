@@ -29,17 +29,30 @@ class ServerService : Service() {
             server = null
         }
         if (server == null) {
-            server = LocalServer(
-                port = port,
-                router = app.router,
-                unifiedKey = { app.settings.unifiedKey(app.vault) },
-                chainModels = { LocalServer.chainModelPairs(app.settings.chain) },
-                networkMode = networkMode
-            ).apply { start() }
-            boundPort = port
-            boundNetworkMode = networkMode
-            running = true
-            runningNetworkMode = networkMode
+            // NanoHTTPD.start() throws when the port is taken (another app,
+            // a stale socket, a double start). An uncaught throw here crashes
+            // the whole app from a background service — fail stopped instead.
+            try {
+                val created = LocalServer(
+                    port = port,
+                    router = app.router,
+                    unifiedKey = { app.settings.unifiedKey(app.vault) },
+                    chainModels = { LocalServer.chainModelPairs(app.settings.chain) },
+                    networkMode = networkMode
+                )
+                created.start()
+                server = created
+                boundPort = port
+                boundNetworkMode = networkMode
+                running = true
+                runningNetworkMode = networkMode
+            } catch (e: Exception) {
+                running = false
+                runningNetworkMode = false
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
+                return START_NOT_STICKY
+            }
         }
         return START_STICKY
     }
